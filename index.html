@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conecta — Painel do vendedor</title>
+<style>
+:root{--navy:#102c50;--navy2:#173e69;--ink:#172338;--muted:#778397;--line:#e5e9ef;--bg:#f4f6f9;--white:#fff;--soft:#edf2f8;--green:#23845b;--amber:#a86b16;--red:#b84b4b;--shadow:0 8px 30px #102c500d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--navy);color:white;padding:25px 17px;display:flex;flex-direction:column;z-index:5}.brand{font-size:27px;font-weight:800;letter-spacing:-1.3px;padding:2px 12px 32px}.brand span{color:#9bb6d4}.side-label{font-size:10px;letter-spacing:1.5px;color:#9fb2c9;padding:0 12px 12px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#d9e3ef;text-align:left;padding:13px 14px;border-radius:11px;display:flex;align-items:center;gap:12px}.nav button.active,.nav button:hover{background:#ffffff1b;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid #ffffff24;padding:17px 8px 0;display:flex;gap:11px;align-items:center}.avatar{width:36px;height:36px;border-radius:50%;background:#dce7f3;color:var(--navy);display:grid;place-items:center;font-weight:800}.side-user{min-width:0}.side-user b{display:block;font-size:13px}.side-user small{color:#b7c7d9}.main{margin-left:245px;padding:27px 34px 50px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.eyebrow{color:var(--muted);font-size:12px;margin-bottom:5px}.page-title{font-size:25px;font-weight:750;letter-spacing:-.6px}.top-right{display:flex;align-items:center;gap:12px}.date{color:var(--muted);font-size:12px}.mobile-brand{display:none}.view{display:none}.view.active{display:block}.welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.welcome h2{font-size:20px;margin:0 0 6px}.welcome p{margin:0;color:var(--muted)}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:650}.btn-primary{background:var(--navy);color:white}.btn-primary:hover{background:var(--navy2)}.btn-light{background:#edf1f6;color:var(--navy)}.btn-outline{background:white;border:1px solid var(--line);color:var(--navy)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:18px}.stat-head{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:31px;height:31px;border-radius:9px;background:var(--soft);display:grid;place-items:center;color:var(--navy);font-size:15px}.stat strong{display:block;font-size:27px;letter-spacing:-.7px;margin:12px 0 5px}.stat small{color:var(--muted)}.positive{color:var(--green)!important}.grid-main{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.panel{padding:20px;margin-bottom:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.panel h3{font-size:15px;margin:0}.sub{font-size:12px;color:var(--muted)}.chart{height:190px;display:flex;align-items:end;gap:12px;padding:15px 5px 0;border-bottom:1px solid var(--line)}.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px}.bar{width:min(30px,70%);background:#b8c9dc;border-radius:6px 6px 2px 2px;min-height:5px}.bar.highlight{background:var(--navy)}.bar-wrap small{font-size:10px;color:var(--muted)}.legend{display:flex;gap:15px;margin-top:13px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--navy);margin-right:5px}.funnel{display:grid;gap:13px}.funnel-row{display:grid;grid-template-columns:100px 1fr 35px;align-items:center;gap:10px;font-size:12px}.track{height:9px;border-radius:20px;background:#edf0f4;overflow:hidden}.fill{height:100%;background:#244d77;border-radius:20px}.activity{display:grid;gap:0}.activity-item{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.activity-item:last-child{border:0}.activity-icon{width:32px;height:32px;border-radius:9px;background:var(--soft);display:grid;place-items:center}.activity-item b{font-size:12px}.activity-item p{margin:4px 0 0;color:var(--muted);font-size:11px}.table-wrap{overflow:auto}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.search{flex:1;min-width:180px;border:1px solid var(--line);border-radius:9px;padding:11px 13px;background:white;outline:none}.search:focus,input:focus,select:focus{border-color:#7c96b4;outline:none}.select{border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:var(--ink)}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;color:var(--muted);font-size:11px;font-weight:600;padding:12px;border-bottom:1px solid var(--line)}td{padding:14px 12px;border-bottom:1px solid #edf0f4;font-size:12px}tbody tr:last-child td{border:0}.person{display:flex;align-items:center;gap:9px}.mini-avatar{width:31px;height:31px;border-radius:50%;background:#e8eef5;color:var(--navy);display:grid;place-items:center;font-weight:700}.pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#edf1f6;color:#52647a}.pill.green{background:#e8f5ee;color:#23734e}.pill.amber{background:#fff3df;color:#986116}.pill.red{background:#faeaea;color:#a34040}.action{border:0;background:transparent;color:var(--navy);font-weight:700}.link-card{background:var(--navy);color:white;border-radius:15px;padding:22px}.link-card p{color:#c7d5e5;margin:7px 0 18px}.link-row{display:flex;gap:8px}.link-row input{min-width:0;flex:1;background:#ffffff16;border:1px solid #ffffff40;color:white;padding:12px;border-radius:9px}.link-row button{background:white;color:var(--navy);border:0;border-radius:9px;padding:0 15px;font-weight:700}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:7px;margin-bottom:15px}.field label{font-size:12px;font-weight:650}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:white}.empty{padding:35px;text-align:center;color:var(--muted)}.notice{padding:12px 14px;border-radius:10px;background:#f0f4f9;color:#53677e;font-size:12px;line-height:1.5;margin-top:14px}.mobile-nav{display:none}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}.main{padding:24px}}
+@media(max-width:700px){.sidebar{display:none}.main{margin:0;padding:20px 15px 85px}.mobile-brand{display:block;font-size:21px;font-weight:800;color:var(--navy)}.topbar{margin-bottom:22px}.top-right .date{display:none}.page-title{font-size:21px}.welcome{align-items:flex-start;gap:12px;flex-direction:column}.stats{gap:10px}.stat{padding:14px}.stat strong{font-size:23px}.stat-head{font-size:11px}.two-col{grid-template-columns:1fr}.panel{padding:15px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:8}.mobile-nav button{border:0;background:none;color:#78869a;font-size:10px;display:grid;gap:4px;justify-items:center}.mobile-nav button.active{color:var(--navy);font-weight:700}.mobile-nav span{font-size:18px}.top-right .avatar{width:32px;height:32px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+.auth-screen{position:fixed;inset:0;background:#f4f6f9;z-index:30;display:grid;place-items:center;padding:20px}.auth-card{width:min(420px,100%);background:#fff;border:1px solid #e5e9ef;border-radius:18px;padding:28px;box-shadow:0 15px 50px #102c5018}.auth-card h1{color:#102c50;margin:0 0 8px;font-size:28px}.auth-card p{color:#778397;line-height:1.5}.auth-card label{display:block;font-weight:650;font-size:12px;margin:15px 0 7px}.auth-card input{width:100%;padding:13px;border:1px solid #e5e9ef;border-radius:9px}.auth-error{color:#a34040;background:#faeaea;padding:10px;border-radius:8px;font-size:12px;margin-top:12px;display:none}.auth-help{font-size:11px;color:#778397;margin-top:14px}.side-bottom{flex-wrap:wrap}.logout-btn{margin-left:auto;background:#ffffff18;border:0;color:#fff;border-radius:8px;padding:8px 10px;font-size:11px}.status-select{border:1px solid #e5e9ef;border-radius:7px;padding:7px;background:#fff;color:#172338;font-size:11px}</style>
+</head>
+<body>
+<div class="auth-screen" id="authScreen">
+  <form class="auth-card" id="loginForm">
+    <h1>conecta<span style="color:#9bb6d4">.</span></h1>
+    <p>Entre com o e-mail e a senha da sua conta de vendedor.</p>
+    <label for="loginEmail">E-mail</label>
+    <input id="loginEmail" type="email" autocomplete="username" required placeholder="seu@email.com">
+    <label for="loginPassword">Senha</label>
+    <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha">
+    <button class="btn btn-primary" id="loginButton" type="submit" style="width:100%;margin-top:18px">Entrar</button>
+    <div class="auth-error" id="authError"></div>
+    <div class="auth-help">Acesso restrito a vendedores cadastrados.</div>
+  </form>
+</div>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">conecta<span>.</span></div>
+  <div class="side-label">MENU PRINCIPAL</div>
+  <nav class="nav" id="sideNav">
+    <button class="active" data-view="overview"><span class="ico">▦</span>Visão geral</button>
+    <button data-view="leads"><span class="ico">♙</span>Meus leads</button>
+    <button data-view="visitors"><span class="ico">◉</span>Visitantes</button>
+    <button data-view="mylink"><span class="ico">↗</span>Meu link</button>
+    <button data-view="stats"><span class="ico">▥</span>Estatísticas</button>
+    <button data-view="settings"><span class="ico">⚙</span>Configurações</button>
+  </nav>
+  <div class="side-bottom"><div class="avatar" id="sideInitial">V</div><div class="side-user"><b id="sideName">Vendedor</b><small>Conta de vendedor</small></div><button class="logout-btn" id="logoutButton">Sair</button></div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div><div class="mobile-brand">conecta.</div><div class="eyebrow" id="crumb">PAINEL DO VENDEDOR</div><div class="page-title" id="pageTitle">Visão geral</div></div>
+    <div class="top-right"><span class="date" id="today"></span><div class="avatar" id="topInitial">V</div></div>
+  </header>
+
+  <section class="view active" id="overview">
+    <div class="welcome"><div><h2>Olá, <span id="welcomeName">vendedor</span> 👋</h2><p>Acompanhe seus resultados e oportunidades.</p></div><button class="btn btn-primary" onclick="showView('mylink')">↗ Meu link</button></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-head">Visitas no link <span class="stat-icon">◉</span></div><strong id="visitsCount">128</strong><small>Visualizações registradas</small></div>
+      <div class="stat"><div class="stat-head">Leads recebidos <span class="stat-icon">♙</span></div><strong id="leadsCount">34</strong><small>Cadastros concluídos</small></div>
+      <div class="stat"><div class="stat-head">Em atendimento <span class="stat-icon">☏</span></div><strong id="contactCount">12</strong><small>Oportunidades em andamento</small></div>
+      <div class="stat"><div class="stat-head">Convertidos <span class="stat-icon">✓</span></div><strong id="convertedCount">8</strong><small>Marcados como convertidos</small></div>
+    </div>
+    <div class="grid-main">
+      <div>
+        <div class="panel"><div class="panel-head"><div><h3>Visitas ao longo da semana</h3><span class="sub">Histórico diário será adicionado na próxima etapa</span></div><span class="pill">Dados reais</span></div><div class="empty">Os registros de visitas já são contabilizados no painel. O gráfico diário depende da consolidação por data.</div></div>
+        <div class="panel"><div class="panel-head"><h3>Leads recentes</h3><button class="action" onclick="showView('leads')">Ver todos →</button></div><div id="recentLeads"></div></div>
+      </div>
+      <div>
+        <div class="panel"><div class="panel-head"><h3>Resumo</h3></div><div class="notice">Os indicadores acima são calculados a partir dos leads e visitas vinculados à sua conta.</div></div>
+        <div class="panel"><div class="panel-head"><h3>Atividade recente</h3></div><div class="activity"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="leads">
+    <div class="welcome"><div><h2>Meus leads</h2><p>Gerencie os contatos que preencheram seu formulário.</p></div><span class="pill">Acesso individual</span></div>
+    <div class="panel"><div class="toolbar"><input class="search" id="leadSearch" placeholder="Buscar por nome ou telefone..."><select class="select" id="statusFilter"><option value="">Todos os status</option><option>Novo</option><option>Em atendimento</option><option>Convertido</option><option>Sem retorno</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>WHATSAPP</th><th>ORIGEM</th><th>DATA</th><th>STATUS</th><th>AÇÃO</th></tr></thead><tbody id="leadRows"></tbody></table></div>
+    </div>
+    <div class="notice">Os leads exibidos são consultados no Supabase e filtrados pelo vendedor autenticado. A coluna origem utiliza o campo source disponível no banco.</div>
+  </section>
+
+  <section class="view" id="visitors">
+    <div class="welcome"><div><h2>Visitantes</h2><p>Acompanhe os acessos registrados no seu link.</p></div></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-head">Visitas totais</div><strong id="visitsTotalPage">0</strong><small>Registros no banco</small></div>
+      <div class="stat"><div class="stat-head">Último acesso</div><strong id="lastVisitPage" style="font-size:16px">—</strong><small>Data do registro mais recente</small></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h3>Acessos recentes</h3><span class="pill">Dados de acesso</span></div>
+      <div class="table-wrap"><table><thead><tr><th>REGISTRO</th><th>DATA E HORÁRIO</th></tr></thead><tbody id="visitRows"><tr><td colspan="2" class="empty">Carregando...</td></tr></tbody></table></div>
+      <div class="notice">A Conecta registra acessos, mas não revela a identidade ou o telefone de quem apenas visita a página.</div>
+    </div>
+  </section>
+
+  <section class="view" id="mylink">
+    <div class="welcome"><div><h2>Meu link</h2><p>Seu identificador individual na Conecta.</p></div></div>
+    <div class="link-card"><div class="sub" style="color:#c7d5e5">SEU SLUG EXCLUSIVO</div><h2 style="margin:8px 0 0;font-size:22px">Seu atendimento começa aqui.</h2><p>Este identificador será usado para montar seu endereço público quando o formulário estiver publicado.</p><div class="link-row"><input id="sellerLink" readonly value="Carregando..."><button onclick="copyLink()">COPIAR</button></div></div>
+    <div class="panel" style="margin-top:16px"><h3>Publicação do formulário</h3><p class="sub" style="line-height:1.6">O painel local ainda não possui um domínio público. Depois de publicar o site e conectar a rota do formulário, este espaço mostrará o link completo para colocar na bio.</p></div>
+  </section>
+
+  <section class="view" id="stats">
+    <div class="welcome"><div><h2>Estatísticas</h2><p>Indicadores calculados com os registros reais disponíveis.</p></div><span class="pill">Dados do Supabase</span></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-head">Visitas</div><strong id="statsVisits">0</strong><small>Acessos registrados</small></div>
+      <div class="stat"><div class="stat-head">Leads</div><strong id="statsLeads">0</strong><small>Cadastros recebidos</small></div>
+      <div class="stat"><div class="stat-head">Em atendimento</div><strong id="statsActive">0</strong><small>Leads em andamento</small></div>
+      <div class="stat"><div class="stat-head">Convertidos</div><strong id="statsConverted">0</strong><small>Leads marcados como convertidos</small></div>
+    </div>
+    <div class="panel"><h3>Conversão visita → lead</h3><strong id="conversionRate" style="display:block;font-size:30px;margin:12px 0">0%</strong><p class="sub">Calculada como quantidade de leads dividida pelas visitas registradas. Se não houver visitas, será exibido 0%.</p></div>
+  </section>
+
+  <section class="view" id="settings">
+    <div class="welcome"><div><h2>Configurações</h2><p>Seus dados de vendedor salvos no Supabase.</p></div></div>
+    <div class="two-col">
+      <div class="panel"><h3 style="margin-bottom:18px">Meu perfil</h3>
+        <div class="field"><label>Nome</label><input id="profileName" placeholder="Seu nome"></div>
+        <div class="field"><label>E-mail da conta</label><input id="profileEmail" type="email" disabled></div>
+        <div class="field"><label>WhatsApp profissional</label><input id="profileWhatsapp" placeholder="(41) 99999-9999"></div>
+        <div class="field"><label>Slug individual</label><input id="profileSlug" disabled></div>
+        <button class="btn btn-primary" onclick="saveProfile()">Salvar alterações</button>
+        <div id="profileMessage" class="notice" style="display:none"></div>
+      </div>
+      <div class="panel"><h3 style="margin-bottom:18px">Conta</h3>
+        <div class="field"><label>Identidade visual</label><input value="Azul-marinho e branco" disabled></div>
+        <div class="notice">Seu acesso é protegido pelo Supabase Auth e as consultas usam o usuário autenticado. O isolamento também depende das políticas RLS do banco.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="mobile-nav" id="mobileNav">
+  <button class="active" data-view="overview"><span>▦</span>Início</button>
+  <button data-view="leads"><span>♙</span>Leads</button>
+  <button data-view="visitors"><span>◉</span>Visitas</button>
+  <button data-view="mylink"><span>↗</span>Meu link</button>
+  <button data-view="settings"><span>⚙</span>Perfil</button>
+</nav>
+</div>
+
+<script>
+const SUPABASE_URL = "https://zdtyueocnmhllvhxitst.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wG5u7Z9IVKoTGMOO3DpKsg_qPXFMKuq";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+
+let currentUser = null;
+let sellerProfile = null;
+let leads = [];
+let visits = [];
+let finalizedCount = 0;
+let totalVisits = 0;
+let activities = [];
+
+const titles={overview:"Visão geral",leads:"Meus leads",visitors:"Visitantes",mylink:"Meu link",stats:"Estatísticas",settings:"Configurações"};
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function formatDate(value) {
+  if (!value) return "—";
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? "—" : new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short"}).format(d);
+}
+function showMessage(id, message) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = message;
+  el.style.display = "block";
+}
+function showAuthError(message) { showMessage("authError", message); }
+function setAuthVisible(visible) {
+  document.getElementById("authScreen").style.display = visible ? "grid" : "none";
+  document.querySelector(".app").style.visibility = visible ? "hidden" : "visible";
+}
+function showView(id){
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
+  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
+  document.getElementById("pageTitle").textContent=titles[id] || "Painel";
+  document.getElementById("crumb").textContent="PAINEL DO VENDEDOR";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+
+function statusClass(s){return s==="Convertido"?"green":s==="Em atendimento"?"amber":s==="Sem retorno"?"red":"";}
+
+function renderLeads(){
+  const q=(document.getElementById("leadSearch")?.value||"").toLowerCase();
+  const status=document.getElementById("statusFilter")?.value||"";
+  const filtered=leads.filter(l=>
+    ((l.full_name||"").toLowerCase().includes(q)||(l.phone||"").includes(q)) &&
+    (!status||l.status===status)
+  );
+  const rows=document.getElementById("leadRows");
+  rows.innerHTML=filtered.length?filtered.map(l=>`
+    <tr>
+      <td><div class="person"><div class="mini-avatar">${escapeHtml((l.full_name||"?").charAt(0).toUpperCase())}</div><b>${escapeHtml(l.full_name||"Sem nome")}</b></div></td>
+      <td>${escapeHtml(l.phone||"—")}</td>
+      <td>${escapeHtml(l.source||"Não informado")}</td>
+      <td>${formatDate(l.created_at)}</td>
+      <td><span class="pill ${statusClass(l.status)}">${escapeHtml(l.status||"Novo")}</span></td>
+      <td><select class="status-select" aria-label="Atualizar status" onchange="updateLeadStatus('${escapeHtml(l.id)}',this.value)">
+        ${["Novo","Em atendimento","Convertido","Sem retorno"].map(s=>`<option ${((l.status||"Novo")===s)?"selected":""}>${s}</option>`).join("")}
+      </select></td>
+    </tr>`).join(""):`<tr><td colspan="6" class="empty">Nenhum lead encontrado.</td></tr>`;
+}
+function renderRecent(){
+  const target=document.getElementById("recentLeads");
+  target.innerHTML=leads.slice(0,3).length?leads.slice(0,3).map(l=>`
+    <div class="activity-item"><div class="mini-avatar">${escapeHtml((l.full_name||"?").charAt(0).toUpperCase())}</div>
+    <div style="flex:1"><b>${escapeHtml(l.full_name||"Sem nome")}</b><p>${escapeHtml(l.source||"Origem não informada")} · ${formatDate(l.created_at)}</p></div>
+    <span class="pill ${statusClass(l.status)}">${escapeHtml(l.status||"Novo")}</span></div>`).join(""):`<div class="empty">Você ainda não recebeu leads.</div>`;
+}
+function renderActivities(){
+  const target=document.querySelector("#overview .activity");
+  if (!target) return;
+  target.innerHTML=activities.length?activities.map(a=>`
+    <div class="activity-item"><div class="activity-icon">•</div><div><b>${escapeHtml(a.activity_type||"Atividade")}</b><p>${escapeHtml(a.description||"")} · ${formatDate(a.created_at)}</p></div></div>`).join(""):`<div class="empty">Nenhuma atividade registrada.</div>`;
+}
+function renderVisits(){
+  document.getElementById("visitsTotalPage").textContent=totalVisits;
+  document.getElementById("lastVisitPage").textContent=visits.length?formatDate(visits[0].visited_at):"—";
+  document.getElementById("visitRows").innerHTML=visits.length?visits.map(v=>`<tr><td>Acesso registrado</td><td>${formatDate(v.visited_at)}</td></tr>`).join(""):`<tr><td colspan="2" class="empty">Nenhuma visita registrada.</td></tr>`;
+}
+function renderStats(visitCount){
+  const totalLeads=leads.length;
+  const active=leads.filter(l=>l.status==="Em atendimento").length;
+  const converted=leads.filter(l=>l.status==="Convertido").length;
+  document.getElementById("visitsCount").textContent=visitCount;
+  document.getElementById("leadsCount").textContent=totalLeads;
+  document.getElementById("contactCount").textContent=active;
+  document.getElementById("convertedCount").textContent=converted;
+  document.getElementById("statsVisits").textContent=visitCount;
+  document.getElementById("statsLeads").textContent=totalLeads;
+  document.getElementById("statsActive").textContent=active;
+  document.getElementById("statsConverted").textContent=converted;
+  document.getElementById("conversionRate").textContent=visitCount?((totalLeads/visitCount)*100).toFixed(1).replace(".",",")+"%":"0%";
+}
+async function loadDashboard(user){
+  currentUser=user;
+  const {data:profile,error:profileError}=await db.from("seller_profiles").select("id,display_name,slug,whatsapp,active").eq("id",user.id).maybeSingle();
+  if(profileError) throw new Error("Não foi possível carregar seu perfil: "+profileError.message);
+  if(!profile) throw new Error("Não encontramos um perfil de vendedor vinculado a esta conta.");
+  if(profile.active===false) throw new Error("Esta conta de vendedor está inativa. Fale com o administrador.");
+  sellerProfile=profile;
+
+  const [leadResult,visitResult,visitCountResult,finalResult,activityResult]=await Promise.all([
+    db.from("leads").select("id,seller_id,full_name,phone,source,status,created_at,updated_at").eq("seller_id",user.id).order("created_at",{ascending:false}),
+    db.from("page_visits").select("id,visited_at").eq("seller_id",user.id).order("visited_at",{ascending:false}).limit(20),
+    db.from("page_visits").select("id",{count:"exact",head:true}).eq("seller_id",user.id),
+    db.from("finalized_clients").select("id",{count:"exact",head:true}).eq("seller_id",user.id),
+    db.from("lead_activities").select("id,activity_type,description,created_at").eq("seller_id",user.id).order("created_at",{ascending:false}).limit(5)
+  ]);
+  if(leadResult.error) throw new Error("Erro ao buscar leads: "+leadResult.error.message);
+  if(visitResult.error) throw new Error("Erro ao buscar visitas: "+visitResult.error.message);
+  if(visitCountResult.error) throw new Error("Erro ao contar visitas: "+visitCountResult.error.message);
+  if(finalResult.error) throw new Error("Erro ao buscar conversões: "+finalResult.error.message);
+  if(activityResult.error) throw new Error("Erro ao buscar atividades: "+activityResult.error.message);
+
+  leads=leadResult.data||[];
+  visits=visitResult.data||[];
+  totalVisits=visitCountResult.count||0;
+  finalizedCount=finalResult.count||0;
+  activities=activityResult.data||[];
+
+  const name=profile.display_name||"Vendedor";
+  document.getElementById("sideName").textContent=name;
+  document.getElementById("welcomeName").textContent=name;
+  document.getElementById("profileName").value=profile.display_name||"";
+  document.getElementById("profileEmail").value=user.email||"";
+  document.getElementById("profileWhatsapp").value=profile.whatsapp||"";
+  document.getElementById("profileSlug").value=profile.slug||"";
+  document.getElementById("sellerLink").value=profile.slug||"Slug não cadastrado";
+  document.getElementById("sideInitial").textContent=name.charAt(0).toUpperCase();
+  document.getElementById("topInitial").textContent=name.charAt(0).toUpperCase();
+
+  renderLeads();
+  renderRecent();
+  renderActivities();
+  renderVisits();
+  renderStats(totalVisits);
+  document.getElementById("today").textContent=new Intl.DateTimeFormat("pt-BR",{dateStyle:"medium"}).format(new Date());
+}
+async function updateLeadStatus(id,status){
+  if(!currentUser) return;
+  const {error}=await db.from("leads").update({status,updated_at:new Date().toISOString()}).eq("id",id).eq("seller_id",currentUser.id);
+  if(error){alert("Não foi possível atualizar o status: "+error.message);return;}
+  const lead=leads.find(l=>l.id===id);
+  if(lead) lead.status=status;
+  renderLeads();renderRecent();renderStats(totalVisits);
+}
+async function saveProfile(){
+  if(!currentUser||!sellerProfile) return;
+  const display_name=document.getElementById("profileName").value.trim();
+  const whatsapp=document.getElementById("profileWhatsapp").value.trim();
+  if(!display_name){showMessage("profileMessage","Informe seu nome.");return;}
+  const {data,error}=await db.from("seller_profiles").update({display_name,whatsapp}).eq("id",currentUser.id).select("id,display_name,slug,whatsapp,active").single();
+  if(error){showMessage("profileMessage","Não foi possível salvar: "+error.message);return;}
+  sellerProfile=data;
+  document.getElementById("sideName").textContent=data.display_name;
+  document.getElementById("welcomeName").textContent=data.display_name;
+  document.getElementById("sideInitial").textContent=data.display_name.charAt(0).toUpperCase();
+  document.getElementById("topInitial").textContent=data.display_name.charAt(0).toUpperCase();
+  showMessage("profileMessage","Perfil salvo com sucesso.");
+}
+async function copyLink(){
+  const slug=sellerProfile?.slug;
+  if(!slug){alert("Seu perfil ainda não possui um slug.");return;}
+  try{await navigator.clipboard.writeText(slug);alert("Slug copiado. O endereço completo ficará disponível após a publicação do formulário.");}
+  catch(e){const el=document.getElementById("sellerLink");el.select();document.execCommand("copy");alert("Slug copiado.");}
+}
+
+document.getElementById("leadSearch").addEventListener("input",renderLeads);
+document.getElementById("statusFilter").addEventListener("change",renderLeads);
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const email=document.getElementById("loginEmail").value.trim();
+  const password=document.getElementById("loginPassword").value;
+  const button=document.getElementById("loginButton");
+  button.disabled=true;button.textContent="Entrando...";
+  document.getElementById("authError").style.display="none";
+  const {error}=await db.auth.signInWithPassword({email,password});
+  button.disabled=false;button.textContent="Entrar";
+  if(error) showAuthError("Não foi possível entrar: "+error.message);
+});
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+  await db.auth.signOut();
+  leads=[];visits=[];activities=[];sellerProfile=null;currentUser=null;
+  setAuthVisible(true);
+});
+db.auth.onAuthStateChange(async(event,session)=>{
+  if(session?.user){
+    setAuthVisible(false);
+    try{await loadDashboard(session.user);}
+    catch(err){setAuthVisible(true);showAuthError(err.message);}
+  }else{
+    setAuthVisible(true);
+  }
+});
+(async()=>{
+  const {data:{session},error}=await db.auth.getSession();
+  if(error){showAuthError(error.message);return;}
+  if(session?.user){
+    setAuthVisible(false);
+    try{await loadDashboard(session.user);}
+    catch(err){setAuthVisible(true);showAuthError(err.message);}
+  }else setAuthVisible(true);
+})();
+</script>
+</body>
+</html>
