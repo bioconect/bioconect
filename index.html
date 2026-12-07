@@ -30,13 +30,13 @@
 </div>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand">conecta<span>.</span></div>
+  <div class="brand">BioConect<span>.</span></div>
   <div class="side-label">MENU PRINCIPAL</div>
   <nav class="nav" id="sideNav">
     <button class="active" data-view="overview"><span class="ico">▦</span>Visão geral</button>
-    <button data-view="leads"><span class="ico">♙</span>Meus leads</button>
+    <button data-view="leads"><span class="ico">♙</span>leads</button>
     <button data-view="visitors"><span class="ico">◉</span>Visitantes</button>
-    <button data-view="mylink"><span class="ico">↗</span>Meu link</button>
+    <button data-view="mylink"><span class="ico">↗</span>link</button>
     <button data-view="stats"><span class="ico">▥</span>Estatísticas</button>
     <button data-view="settings"><span class="ico">⚙</span>Configurações</button>
   </nav>
@@ -45,12 +45,12 @@
 
 <main class="main">
   <header class="topbar">
-    <div><div class="mobile-brand">conecta.</div><div class="eyebrow" id="crumb">PAINEL DO VENDEDOR</div><div class="page-title" id="pageTitle">Visão geral</div></div>
+    <div><div class="mobile-brand">BioConect<span>.</span></div><div class="eyebrow" id="crumb">PAINEL DO VENDEDOR</div><div class="page-title" id="pageTitle">Visão geral</div></div>
     <div class="top-right"><span class="date" id="today"></span><div class="avatar" id="topInitial">V</div></div>
   </header>
 
   <section class="view active" id="overview">
-    <div class="welcome"><div><h2>Olá, <span id="welcomeName">vendedor</span> 👋</h2><p>Acompanhe seus resultados e oportunidades.</p></div><button class="btn btn-primary" onclick="showView('mylink')">↗ Meu link</button></div>
+    <div class="welcome"><div><h2>Olá, <span id="welcomeName">vendedor</span>!</h2><p>Acompanhe seus resultados e oportunidades.</p></div><button class="btn btn-primary" onclick="showView('mylink')">↗ Meu link</button></div>
     <div class="stats">
       <div class="stat"><div class="stat-head">Visitas no link <span class="stat-icon">◉</span></div><strong id="visitsCount">128</strong><small>Visualizações registradas</small></div>
       <div class="stat"><div class="stat-head">Leads recebidos <span class="stat-icon">♙</span></div><strong id="leadsCount">34</strong><small>Cadastros concluídos</small></div>
@@ -91,8 +91,8 @@
 
   <section class="view" id="mylink">
     <div class="welcome"><div><h2>Meu link</h2><p>Seu identificador individual na Conecta.</p></div></div>
-    <div class="link-card"><div class="sub" style="color:#c7d5e5">SEU SLUG EXCLUSIVO</div><h2 style="margin:8px 0 0;font-size:22px">Seu atendimento começa aqui.</h2><p>Este identificador será usado para montar seu endereço público quando o formulário estiver publicado.</p><div class="link-row"><input id="sellerLink" readonly value="Carregando..."><button onclick="copyLink()">COPIAR</button></div></div>
-    <div class="panel" style="margin-top:16px"><h3>Publicação do formulário</h3><p class="sub" style="line-height:1.6">O painel local ainda não possui um domínio público. Depois de publicar o site e conectar a rota do formulário, este espaço mostrará o link completo para colocar na bio.</p></div>
+    <div class="link-card"><div class="sub" style="color:#c7d5e5">SEU LINK EXCLUSIVO DO FORMULÁRIO</div><h2 style="margin:8px 0 0;font-size:22px">Seu atendimento começa aqui.</h2><p>Este é o seu endereço exclusivo do formulário. Compartilhe na bio do Instagram ou diretamente com seus clientes.</p><div class="link-row"><input id="sellerLink" readonly value="Carregando..."><button onclick="copyLink()">COPIAR</button></div></div>
+    <div class="panel" style="margin-top:16px"><h3>Como usar seu link</h3><p class="sub" style="line-height:1.6">Copie o endereço acima e coloque na bio do Instagram, no WhatsApp ou envie diretamente aos interessados. Os cadastros feitos por esse endereço serão associados ao seu perfil pelo seu slug exclusivo.</p></div>
   </section>
 
   <section class="view" id="stats">
@@ -135,6 +135,7 @@
 </div>
 
 <script>
+const PUBLIC_FORM_URL = "https://bioconect.github.io/bioconect/formulario.html";
 const SUPABASE_URL = "https://zdtyueocnmhllvhxitst.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wG5u7Z9IVKoTGMOO3DpKsg_qPXFMKuq";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
@@ -267,7 +268,7 @@ async function loadDashboard(user){
   document.getElementById("profileEmail").value=user.email||"";
   document.getElementById("profileWhatsapp").value=profile.whatsapp||"";
   document.getElementById("profileSlug").value=profile.slug||"";
-  document.getElementById("sellerLink").value=profile.slug||"Slug não cadastrado";
+  document.getElementById("sellerLink").value=profile.slug ? `${PUBLIC_FORM_URL}?slug=${encodeURIComponent(profile.slug)}` : "Slug não cadastrado";
   document.getElementById("sideInitial").textContent=name.charAt(0).toUpperCase();
   document.getElementById("topInitial").textContent=name.charAt(0).toUpperCase();
 
@@ -303,8 +304,18 @@ async function saveProfile(){
 async function copyLink(){
   const slug=sellerProfile?.slug;
   if(!slug){alert("Seu perfil ainda não possui um slug.");return;}
-  try{await navigator.clipboard.writeText(slug);alert("Slug copiado. O endereço completo ficará disponível após a publicação do formulário.");}
-  catch(e){const el=document.getElementById("sellerLink");el.select();document.execCommand("copy");alert("Slug copiado.");}
+  const fullLink = `${PUBLIC_FORM_URL}?slug=${encodeURIComponent(slug)}`;
+  try{
+    await navigator.clipboard.writeText(fullLink);
+    alert("Link completo copiado! Agora você já pode compartilhar seu formulário.");
+  }catch(e){
+    const el=document.getElementById("sellerLink");
+    el.value=fullLink;
+    el.focus();
+    el.select();
+    const copied=document.execCommand("copy");
+    alert(copied ? "Link completo copiado!" : "Não foi possível copiar automaticamente. Selecione e copie o endereço exibido.");
+  }
 }
 
 document.getElementById("leadSearch").addEventListener("input",renderLeads);
@@ -342,6 +353,10 @@ db.auth.onAuthStateChange(async(event,session)=>{
     try{await loadDashboard(session.user);}
     catch(err){setAuthVisible(true);showAuthError(err.message);}
   }else setAuthVisible(true);
+})();
+</script>
+</body>
+</html>
 })();
 </script>
 </body>
