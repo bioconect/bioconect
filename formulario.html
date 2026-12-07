@@ -558,7 +558,7 @@ button {
 const SUPABASE_URL = "https://zdtyueocnmhllvhxitst.supabase.co";
 
 // Utilize aqui sua chave publishable atual do Supabase.
-const SUPABASE_KEY = "COLE_SUA_CHAVE_PUBLISHABLE_AQUI";
+const SUPABASE_KEY = "sb_publishable_wG5u7Z9IVKoTGMOO3DpKsg_qPXFMKuq";
 
 // Identificação do vendedor pela URL
 const params = new URLSearchParams(window.location.search);
@@ -680,7 +680,7 @@ async function submitLead() {
 
   if (
     !SUPABASE_KEY.trim() ||
-    SUPABASE_KEY === "COLE_SUA_CHAVE_PUBLISHABLE_AQUI"
+    SUPABASE_KEY === "sb_publishable_wG5u7Z9IVKoTGMOO3DpKsg_qPXFMKuq"
   ) {
     throw new Error("A configuração do Supabase ainda não foi preenchida.");
   }
