@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -68,7 +69,11 @@ main {
   padding: 55px 0;
 }
 
-.step { display: none; animation: enter .3s ease; }
+.step {
+  display: none;
+  animation: enter .3s ease;
+}
+
 .step.active { display: block; }
 
 @keyframes enter {
@@ -88,7 +93,11 @@ main {
 
 .question span { color: #54a0ff; }
 
-.options { display: flex; flex-direction: column; gap: 15px; }
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
 
 .option {
   display: flex;
@@ -107,7 +116,12 @@ main {
 }
 
 .option:hover { border-color: #267dee; }
-.option input { position: absolute; opacity: 0; pointer-events: none; }
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
 
 .letter {
   width: 43px;
@@ -124,17 +138,21 @@ main {
   color: #102c50;
 }
 
-.option:has(input:checked) { border-color: #102c50; background: #c5dcfb; }
+.option:has(input:checked) {
+  border-color: #102c50;
+  background: #c5dcfb;
+}
+
 .option:has(input:checked) .letter {
   background: #102c50;
   color: #fff;
   border-color: #102c50;
 }
 
-.option:focus-within { outline: 3px solid #72b1ff; outline-offset: 2px; }
-
-.other-field { display: none; margin-top: 15px; }
-.other-field.show, .foreign.show { display: block; }
+.option:focus-within {
+  outline: 3px solid #72b1ff;
+  outline-offset: 2px;
+}
 
 .field {
   width: 100%;
@@ -150,11 +168,22 @@ main {
 }
 
 .field:focus { border-color: #54a0ff; }
-textarea.field { min-height: 130px; resize: vertical; }
 
-.navigation { display: flex; gap: 12px; margin-top: 30px; }
+textarea.field {
+  min-height: 130px;
+  resize: vertical;
+}
 
-button { cursor: pointer; font-family: inherit; }
+.navigation {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
 
 .btn {
   min-height: 60px;
@@ -165,10 +194,24 @@ button { cursor: pointer; font-family: inherit; }
   font-weight: 700;
 }
 
-.continue { width: 100%; background: #267dee; color: #fff; }
+.continue {
+  width: 100%;
+  background: #267dee;
+  color: #fff;
+}
+
 .continue:hover { background: #1768d1; }
-.continue:disabled { opacity: .6; cursor: wait; }
-.back { background: #eceff3; color: #102c50; padding: 15px 20px; }
+
+.continue:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.back {
+  background: #eceff3;
+  color: #102c50;
+  padding: 15px 20px;
+}
 
 .description {
   color: #c5d5e9;
@@ -189,6 +232,7 @@ button { cursor: pointer; font-family: inherit; }
 }
 
 .foreign { display: none; }
+.foreign.show { display: block; }
 
 .consent {
   display: flex;
@@ -213,9 +257,22 @@ button { cursor: pointer; font-family: inherit; }
   accent-color: #267dee;
 }
 
-.success { display: none; text-align: center; padding: 50px 10px; }
-.success h2 { font-size: 30px; margin-bottom: 15px; color: #d4e5ff; }
-.success p { color: #c5d5e9; line-height: 1.5; }
+.success {
+  display: none;
+  text-align: center;
+  padding: 50px 10px;
+}
+
+.success h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+  color: #d4e5ff;
+}
+
+.success p {
+  color: #c5d5e9;
+  line-height: 1.5;
+}
 
 .error-message {
   display: none;
@@ -229,142 +286,537 @@ button { cursor: pointer; font-family: inherit; }
   margin-top: 15px;
 }
 
+/* TELA DE VALOR PERSONALIZADO */
+
+.amount-description {
+  color: #c5d5e9;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-top: -18px;
+  margin-bottom: 42px;
+}
+
+.amount-wrapper {
+  display: flex;
+  align-items: center;
+  background: #f5f6f8;
+  border: 1px solid #adb5c0;
+  border-radius: 15px;
+  padding: 0 16px;
+  min-height: 60px;
+  margin-bottom: 15px;
+  color: #8993a2;
+}
+
+.amount-wrapper:focus-within {
+  border-color: #54a0ff;
+}
+
+.currency {
+  font-size: 17px;
+  margin-right: 12px;
+  color: #8993a2;
+}
+
+.amount-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 20px;
+  color: #102c50;
+  font-family: inherit;
+}
+
+.amount-input::placeholder { color: #8993a2; }
+
+.per-month {
+  white-space: nowrap;
+  font-size: 15px;
+  color: #8993a2;
+}
+
+.amount-hint {
+  font-size: 13px;
+  color: #c5d5e9;
+  text-align: center;
+  margin-top: 14px;
+}
+
+/* VALOR NA CONFIRMAÇÃO */
+
+.dynamic-value {
+  color: #54a0ff;
+  display: inline;
+}
+
+/* SUCESSO */
+
+.success-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #267dee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 22px;
+}
+
 @media (max-width: 380px) {
   .container { padding: 22px 17px; }
-  .option { font-size: 16px; min-height: 72px; padding: 12px; gap: 12px; }
-  .letter { width: 39px; height: 39px; min-width: 39px; }
+
+  .option {
+    font-size: 16px;
+    min-height: 72px;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .letter {
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
-  <header class="top">
-    <div class="brand">conecta.</div>
-    <div class="progress-info">
-      <span id="stepNumber">01 / 07</span>
-      <span id="percentage">14%</span>
-    </div>
-    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
-  </header>
 
-  <main>
-    <form id="quiz" novalidate>
-      <section class="step active">
-        <h1 class="question">Quais são seus <span>Objetivos</span> com o consórcio?</h1>
-        <div class="options">
-          <label class="option"><input type="radio" name="objetivo" value="Comprar um imóvel" required><span class="letter">A</span><span>Comprar um imóvel</span></label>
-          <label class="option"><input type="radio" name="objetivo" value="Comprar um veículo/moto"><span class="letter">B</span><span>Comprar um veículo/moto</span></label>
-          <label class="option"><input type="radio" name="objetivo" value="Imóvel para investimento"><span class="letter">C</span><span>Imóvel para investimento</span></label>
-          <label class="option"><input type="radio" name="objetivo" value="Aposentadoria imobiliária"><span class="letter">D</span><span>Aposentadoria imobiliária</span></label>
-        </div>
-      </section>
+<header class="top">
+  <div class="brand">conecta.</div>
 
-      <section class="step">
-        <h1 class="question">Como você tem planejado <span>Alcançar</span> esses <span>Objetivos?</span></h1>
-        <div class="options">
-          <label class="option"><input type="radio" name="prioridade" value="Não tenho planejamento" required><span class="letter">A</span><span>Não tenho planejamento</span></span></label>
-          <label class="option"><input type="radio" name="prioridade" value="Estou tentando guardar dinheiro"><span class="letter">B</span><span>Estou tentando guardar dinheiro</span></label>
-          <label class="option"><input type="radio" name="prioridade" value="Estou pensando em consórcio"><span class="letter">C</span><span>Estou pensando em consórcio</span></label>
-        </div>
-      </section>
+  <div class="progress-info">
+    <span id="stepNumber">01 / 07</span>
+    <span id="percentage">14%</span>
+  </div>
 
-      <section class="step">
-        <h1 class="question">Você ja teve alguma experiência com <span>Consórcio</span>no passado?</h1>
-        <div class="options">
-          <label class="option"><input type="radio" name="renda" value="Experiência positiva" required><span class="letter">A</span><span>Experiência positiva</span></label>
-          <label class="option"><input type="radio" name="renda" value="Experiência negativa"><span class="letter">B</span><span>Experiência negativa</span></label>
-          <label class="option"><input type="radio" name="renda" value="Nunca fiz consórcio"><span class="letter">C</span><span>Nunca fiz consórcio</span></label>
-        </div>
-      </section>
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+</header>
+
+<main>
+
+<form id="quiz" novalidate>
+
+<!-- 1. OBJETIVO -->
+<section class="step active" data-screen="objetivo">
+
+  <h1 class="question">
+    Quais são seus <span>objetivos</span> com o consórcio?
+  </h1>
+
+  <div class="options">
+
+    <label class="option">
+      <input type="radio" name="objetivo" value="Comprar um imóvel" required>
+      <span class="letter">A</span>
+      <span>Comprar um imóvel</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="objetivo" value="Comprar um veículo/moto">
+      <span class="letter">B</span>
+      <span>Comprar um veículo/moto</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="objetivo" value="Imóvel para investimento">
+      <span class="letter">C</span>
+      <span>Imóvel para investimento</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="objetivo" value="Aposentadoria imobiliária">
+      <span class="letter">D</span>
+      <span>Aposentadoria imobiliária</span>
+    </label>
+
+  </div>
+</section>
 
 
-       <section class="step">
-        <h1 class="question">Qual sua <span>Renda mensal?</span></h1>
-        <div class="options">
-           <label class="option"><input type="radio" name="investimento" value="R$ 200" required><span class="letter">A</span><span>Até 2.000</span></label>
-          <label class="option"><input type="radio" name="investimento" value="R$ 300"><span class="letter">B</span><span>de 2.000 a 5.000</span></label>
-          <label class="option"><input type="radio" name="investimento" value="R$ 500"><span class="letter">C</span><span>de 5.000 a 10.000</span></label>
-          <label class="option"><input type="radio" name="investimento" value="Outro valor" id="otherOption"><span class="letter">D</span><span>Outro valor</span></label>
-        </div>
-      </section>
+<!-- 2. PLANEJAMENTO -->
+<section class="step" data-screen="planejamento">
 
-      
-      <section class="step">
-        <h1 class="question">Quanto você gostaria de <span>investir</span> mensalmente sem comprometer sua renda?</h1>
-        <div class="options">
-          <label class="option"><input type="radio" name="investimento" value="R$ 200" required><span class="letter">A</span><span>R$ 200</span></label>
-          <label class="option"><input type="radio" name="investimento" value="R$ 300"><span class="letter">B</span><span>R$ 300</span></label>
-          <label class="option"><input type="radio" name="investimento" value="R$ 500"><span class="letter">C</span><span>R$ 500</span></label>
-          <label class="option"><input type="radio" name="investimento" value="Outro valor" id="otherOption"><span class="letter">D</span><span>Outro valor</span></label>
-        </div>
-        <div class="other-field" id="otherField">
-          <input class="field" type="text" name="outro_valor" placeholder="Digite o valor desejado">
-        </div>
-      </section>
+  <h1 class="question">
+    Como você tem planejado <span>alcançar</span> esses objetivos?
+  </h1>
 
-     
+  <div class="options">
 
-      <section class="step">
-        <h1 class="question">Qual é a sua maior <span>dúvida</span> hoje sobre consórcio?</h1>
-        <textarea class="field" name="duvida" placeholder="Escreva sua dúvida aqui..." required></textarea>
-      </section>
+    <label class="option">
+      <input type="radio" name="prioridade" value="Não tenho planejamento" required>
+      <span class="letter">A</span>
+      <span>Não tenho planejamento</span>
+    </label>
 
-      <section class="step">
-        <h1 class="question">Continue seu atendimento pelo WhatsApp.</h1>
-        <p class="description">Receba uma análise personalizada para seu objetivo e sua realidade financeira.</p>
-        <input class="field" type="text" name="nome" placeholder="Seu nome" autocomplete="name" required>
-        <input class="field" type="tel" name="whatsapp" placeholder="WhatsApp (41) 99999-9999" autocomplete="tel" required>
-        <button type="button" class="small-link" id="foreignToggle" aria-expanded="false">Mora no exterior? Toque aqui para adicionar +</button>
-        <div class="foreign" id="foreign">
-          <input class="field" type="text" name="codigo_pais" placeholder="Código do país (ex: +351)" autocomplete="tel-country-code">
-        </div>
-        <label class="consent">
-          <input type="checkbox" id="consent">
-          <span>Autorizo expressamente o contato pelo WhatsApp para tratar da minha solicitação. Sei que posso retirar minha autorização posteriormente.</span>
-        </label>
-      </section>
+    <label class="option">
+      <input type="radio" name="prioridade" value="Estou tentando guardar dinheiro">
+      <span class="letter">B</span>
+      <span>Estou tentando guardar dinheiro</span>
+    </label>
 
-      <div class="error-message" id="errorMessage" role="alert" aria-live="polite"></div>
-      <div class="navigation" id="navigation">
-        <button type="button" class="btn back" id="back" style="display:none">VOLTAR</button>
-        <button type="button" class="btn continue" id="next">CONTINUAR →</button>
-      </div>
-      <div class="success" id="success">
-        <h2>Cadastro concluído!</h2>
-        <p>Obrigado por responder. Seus dados foram enviados com sucesso. Em breve você poderá receber seu atendimento.</p>
-      </div>
-    </form>
-  </main>
+    <label class="option">
+      <input type="radio" name="prioridade" value="Estou pensando em consórcio">
+      <span class="letter">C</span>
+      <span>Estou pensando em consórcio</span>
+    </label>
+
+  </div>
+</section>
+
+
+<!-- 3. EXPERIÊNCIA -->
+<section class="step" data-screen="experiencia">
+
+  <h1 class="question">
+    Você já teve alguma experiência com <span>consórcio</span> no passado?
+  </h1>
+
+  <div class="options">
+
+    <label class="option">
+      <input type="radio" name="experiencia" value="Experiência positiva" required>
+      <span class="letter">A</span>
+      <span>Sim, tive uma experiência positiva</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="experiencia" value="Experiência negativa">
+      <span class="letter">B</span>
+      <span>Sim, tive uma experiência negativa</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="experiencia" value="Nunca fiz consórcio">
+      <span class="letter">C</span>
+      <span>Nunca fiz consórcio</span>
+    </label>
+
+  </div>
+</section>
+
+
+<!-- 4. RENDA -->
+<section class="step" data-screen="renda">
+
+  <h1 class="question">
+    Qual é a sua <span>renda mensal?</span>
+  </h1>
+
+  <div class="options">
+
+    <label class="option">
+      <input type="radio" name="renda" value="Até R$ 2.000" required>
+      <span class="letter">A</span>
+      <span>Até R$ 2.000</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="renda" value="De R$ 2.000 a R$ 5.000">
+      <span class="letter">B</span>
+      <span>De R$ 2.000 a R$ 5.000</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="renda" value="De R$ 5.000 a R$ 10.000">
+      <span class="letter">C</span>
+      <span>De R$ 5.000 a R$ 10.000</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="renda" value="Acima de R$ 10.000">
+      <span class="letter">D</span>
+      <span>Acima de R$ 10.000</span>
+    </label>
+
+  </div>
+</section>
+
+
+<!-- 5. INVESTIMENTO -->
+<section class="step" data-screen="investimento">
+
+  <h1 class="question">
+    Quanto você pode <span>investir mensalmente?</span>
+  </h1>
+
+  <div class="options">
+
+    <label class="option">
+      <input type="radio" name="investimento" value="300" required>
+      <span class="letter">A</span>
+      <span>R$ 300</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="investimento" value="500">
+      <span class="letter">B</span>
+      <span>R$ 500</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="investimento" value="800">
+      <span class="letter">C</span>
+      <span>R$ 800</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="investimento" value="outro">
+      <span class="letter">D</span>
+      <span>Outro valor</span>
+    </label>
+
+  </div>
+</section>
+
+
+<!-- 5A. VALOR PERSONALIZADO -->
+<section class="step" data-screen="valor-personalizado">
+
+  <h1 class="question">
+    Quanto você pode <span>investir mensalmente?</span>
+  </h1>
+
+  <p class="amount-description">
+    Responda com sinceridade. É com isso que eu monto uma proposta que cabe no seu bolso.
+  </p>
+
+  <div class="amount-wrapper">
+
+    <span class="currency">R$</span>
+
+    <input
+      class="amount-input"
+      type="number"
+      id="customAmount"
+      name="outro_valor"
+      placeholder="Ex.: 500"
+      min="0.01"
+      step="0.01"
+      inputmode="decimal"
+      aria-label="Valor que pode investir mensalmente"
+    >
+
+    <span class="per-month">por mês</span>
+
+  </div>
+
+  <p class="amount-hint">
+    Informe quanto você realmente pode investir mensalmente.
+  </p>
+
+</section>
+
+
+<!-- 5B. CONFIRMAÇÃO CONDICIONAL -->
+<section class="step" data-screen="confirmacao">
+
+  <h1 class="question">
+    Você tem esses <span class="dynamic-value" id="confirmationAmount">R$ 0</span>
+    para investir mensalmente?
+  </h1>
+
+  <p class="description">
+    Queremos entender sua disponibilidade para encontrar uma proposta compatível com sua realidade.
+  </p>
+
+  <div class="options">
+
+    <label class="option">
+      <input type="radio" name="tem_valor_disponivel" value="Sim" required>
+      <span class="letter">A</span>
+      <span>Sim, tenho esse valor disponível</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="tem_valor_disponivel" value="Não">
+      <span class="letter">B</span>
+      <span>Não, ainda não tenho esse valor disponível</span>
+    </label>
+
+  </div>
+
+</section>
+
+
+<!-- 6. DÚVIDAS -->
+<section class="step" data-screen="duvida">
+
+  <h1 class="question">
+    Qual é sua maior <span>dúvida</span> hoje sobre consórcio?
+  </h1>
+
+  <p class="description">
+    Conte o que você gostaria de entender melhor.
+  </p>
+
+  <textarea
+    class="field"
+    name="duvida"
+    placeholder="Escreva sua dúvida aqui..."
+    required
+  ></textarea>
+
+</section>
+
+
+<!-- 7. CONTATO -->
+<section class="step" data-screen="contato">
+
+  <h1 class="question">
+    Continue seu atendimento pelo <span>WhatsApp.</span>
+  </h1>
+
+  <p class="description">
+    Receba uma análise personalizada para seu objetivo e sua realidade financeira.
+  </p>
+
+  <input
+    class="field"
+    type="text"
+    name="nome"
+    placeholder="Seu nome"
+    autocomplete="name"
+    required
+  >
+
+  <input
+    class="field"
+    type="tel"
+    name="whatsapp"
+    placeholder="WhatsApp (41) 99999-9999"
+    autocomplete="tel"
+    required
+  >
+
+  <button
+    type="button"
+    class="small-link"
+    id="foreignToggle"
+    aria-expanded="false"
+  >
+    Mora no exterior? Toque aqui para adicionar +
+  </button>
+
+  <div class="foreign" id="foreign">
+
+    <input
+      class="field"
+      type="text"
+      name="codigo_pais"
+      placeholder="Código do país (ex: +351)"
+      autocomplete="tel-country-code"
+    >
+
+  </div>
+
+  <label class="consent">
+
+    <input type="checkbox" id="consent">
+
+    <span>
+      Autorizo expressamente o contato pelo WhatsApp para tratar da minha solicitação.
+      Sei que posso retirar minha autorização posteriormente.
+    </span>
+
+  </label>
+
+</section>
+
+
+<div class="error-message" id="errorMessage" role="alert" aria-live="polite"></div>
+
+<div class="navigation" id="navigation">
+
+  <button type="button" class="btn back" id="back" style="display:none">
+    VOLTAR
+  </button>
+
+  <button type="button" class="btn continue" id="next">
+    CONTINUAR →
+  </button>
+
 </div>
+
+
+<div class="success" id="success">
+
+  <div class="success-icon">✓</div>
+
+  <h2>Cadastro concluído!</h2>
+
+  <p>
+    Obrigado por responder. Seus dados foram enviados com sucesso.
+    Em breve você poderá receber seu atendimento.
+  </p>
+
+</div>
+
+</form>
+
+</main>
+</div>
+
 
 <script>
 "use strict";
 
-// =====================================================
-// CONFIGURAÇÃO DO SUPABASE
-// A chave publishable pode ficar no frontend.
-// Nunca coloque uma chave service_role neste arquivo.
-// =====================================================
-const SUPABASE_URL = "https://zdtyueocnmhllvhxitst.supabase.co";
-const SUPABASE_KEY = "sb_publishable_wG5u7Z9IVKoTGMOO3DpKsg_qPXFMKuq";
-const PLACEHOLDER_KEY = "COLE_SUA_CHAVE_PUBLISHABLE_AQUI";
+// ============================================
+// SUPABASE
+// ============================================
+
+const SUPABASE_URL =
+  "https://zdtyueocnmhllvhxitst.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_wG5u7Z9IVKoTGMOO3DpKsg_qPXFMKuq";
 
 const params = new URLSearchParams(window.location.search);
 const sellerSlug = (params.get("slug") || "").trim();
 
 const form = document.getElementById("quiz");
-const steps = [...document.querySelectorAll(".step")];
+
+const screens = [
+  ...document.querySelectorAll(".step")
+];
+
 const next = document.getElementById("next");
 const back = document.getElementById("back");
+
 const bar = document.getElementById("progressBar");
 const number = document.getElementById("stepNumber");
 const percentage = document.getElementById("percentage");
+
 const errorMessage = document.getElementById("errorMessage");
 const navigation = document.getElementById("navigation");
 
-let current = 0;
+const customAmount = document.getElementById("customAmount");
+
+let currentScreen = "objetivo";
+let history = [];
 let isSubmitting = false;
+
+
+// ============================================
+// CONFIGURAÇÃO
+// ============================================
+
+function hasSupabaseConfig() {
+  return Boolean(
+    SUPABASE_URL.trim() &&
+    SUPABASE_KEY.trim() &&
+    SUPABASE_KEY.startsWith("sb_publishable_")
+  );
+}
 
 function showError(message) {
   errorMessage.textContent = message;
@@ -376,253 +828,688 @@ function clearError() {
   errorMessage.style.display = "none";
 }
 
-function hasSupabaseConfig() {
-  return Boolean(
-    SUPABASE_URL.trim() &&
-    SUPABASE_KEY.trim() &&
-    SUPABASE_KEY !== PLACEHOLDER_KEY
+
+// ============================================
+// IDENTIFICAÇÃO DAS TELAS
+// ============================================
+
+function getScreen(name) {
+  return screens.find(
+    screen => screen.dataset.screen === name
   );
 }
 
-// Registra a visita sem depender de uma variável "db" inexistente.
-// Falha no contador não impede o visitante de responder ao formulário.
-async function registerPageVisit() {
-  if (!sellerSlug || !hasSupabaseConfig()) return;
-
-  const storageKey = "bioconect_visit_" + sellerSlug;
-
-  try {
-    if (sessionStorage.getItem(storageKey)) return;
-
-    const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/rpc/register_page_visit`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_KEY,
-          "Authorization": `Bearer ${SUPABASE_KEY}`
-        },
-        body: JSON.stringify({ p_slug: sellerSlug })
-      }
-    );
-
-    if (response.ok) {
-      sessionStorage.setItem(storageKey, "1");
-    } else {
-      const details = await response.text();
-      console.warn("Não foi possível registrar a visita:", details);
-    }
-  } catch (error) {
-    console.warn("Falha ao registrar visita:", error);
-  }
+function getSelectedInvestment() {
+  return form.querySelector(
+    'input[name="investimento"]:checked'
+  );
 }
+
+function isCustomInvestment() {
+  return getSelectedInvestment()?.value === "outro";
+}
+
+function getCustomAmountNumber() {
+  return Number(customAmount.value);
+}
+
+function formatCurrency(value) {
+  return Number(value).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+}
+
+
+// ============================================
+// FLUXO CONDICIONAL
+// ============================================
+
+function getFlow() {
+
+  const selected = getSelectedInvestment();
+
+  const flow = [
+    "objetivo",
+    "planejamento",
+    "experiencia",
+    "renda",
+    "investimento"
+  ];
+
+  if (selected?.value === "outro") {
+
+    flow.push("valor-personalizado");
+
+    const amount = getCustomAmountNumber();
+
+    if (customAmount.value !== "" &&
+        Number.isFinite(amount) &&
+        amount >= 200) {
+
+      flow.push("confirmacao");
+
+    }
+
+  }
+
+  flow.push("duvida");
+  flow.push("contato");
+
+  return flow;
+}
+
+
+function getNextScreen() {
+
+  if (currentScreen === "investimento") {
+
+    return isCustomInvestment()
+      ? "valor-personalizado"
+      : "duvida";
+
+  }
+
+  if (currentScreen === "valor-personalizado") {
+
+    const amount = getCustomAmountNumber();
+
+    return amount >= 200
+      ? "confirmacao"
+      : "duvida";
+
+  }
+
+  if (currentScreen === "confirmacao") {
+    return "duvida";
+  }
+
+  if (currentScreen === "duvida") {
+    return "contato";
+  }
+
+  const flow = getFlow();
+  const index = flow.indexOf(currentScreen);
+
+  return flow[index + 1] || null;
+}
+
+
+// ============================================
+// ATUALIZAÇÃO DO PROGRESSO
+// ============================================
+
+function updateProgress() {
+
+  const flow = getFlow();
+
+  let total = flow.length;
+  let position = flow.indexOf(currentScreen);
+
+  if (position < 0) position = 0;
+
+  const percent = Math.round(
+    ((position + 1) / total) * 100
+  );
+
+  bar.style.width = percent + "%";
+
+  number.textContent =
+    String(position + 1).padStart(2, "0") +
+    " / " +
+    String(total).padStart(2, "0");
+
+  percentage.textContent = percent + "%";
+}
+
+
+// ============================================
+// EXIBIR TELA
+// ============================================
 
 function update() {
-  steps.forEach((step, index) => {
-    step.classList.toggle("active", index === current);
+
+  screens.forEach(screen => {
+
+    screen.classList.toggle(
+      "active",
+      screen.dataset.screen === currentScreen
+    );
+
   });
 
-  const percent = Math.round(((current + 1) / steps.length) * 100);
-  bar.style.width = percent + "%";
-  number.textContent = String(current + 1).padStart(2, "0") + " / " + String(steps.length).padStart(2, "0");
-  percentage.textContent = percent + "%";
-  back.style.display = current === 0 ? "none" : "block";
-  next.textContent = current === steps.length - 1 ? "FINALIZAR CADASTRO →" : "CONTINUAR →";
+  back.style.display =
+    history.length === 0 ? "none" : "block";
 
+  next.textContent =
+    currentScreen === "contato"
+      ? "FINALIZAR CADASTRO →"
+      : "CONTINUAR";
+
+  updateProgress();
   clearError();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
 }
 
-function validateCurrentStep() {
-  const step = steps[current];
 
-  const radioNames = [...new Set(
-    [...step.querySelectorAll('input[type="radio"]')].map(input => input.name)
-  )];
+// ============================================
+// ATUALIZAÇÃO DA CONFIRMAÇÃO
+// ============================================
+
+function updateConfirmation() {
+
+  const amount = getCustomAmountNumber();
+
+  document.getElementById(
+    "confirmationAmount"
+  ).textContent = formatCurrency(amount);
+
+}
+
+
+// ============================================
+// VALIDAÇÃO
+// ============================================
+
+function validateCurrentScreen() {
+
+  const screen = getScreen(currentScreen);
+
+  if (!screen) return false;
+
+  // Validação de alternativas
+  const radioNames = [
+    ...new Set(
+      [...screen.querySelectorAll('input[type="radio"]')]
+        .map(input => input.name)
+    )
+  ];
 
   for (const name of radioNames) {
-    if (!step.querySelector(`input[name="${name}"]:checked`)) {
+
+    if (!screen.querySelector(
+      `input[name="${name}"]:checked`
+    )) {
+
       showError("Selecione uma alternativa para continuar.");
       return false;
+
     }
+
   }
 
-  const requiredFields = step.querySelectorAll(
+
+  // VALOR PERSONALIZADO
+  if (currentScreen === "valor-personalizado") {
+
+    const amount = getCustomAmountNumber();
+
+    if (
+      customAmount.value.trim() === "" ||
+      !Number.isFinite(amount) ||
+      amount <= 0
+    ) {
+
+      showError("Digite um valor válido para continuar.");
+
+      customAmount.focus();
+
+      return false;
+
+    }
+
+    updateConfirmation();
+
+  }
+
+
+  // CAMPOS OBRIGATÓRIOS
+  const requiredFields = screen.querySelectorAll(
     "textarea[required], input[required]:not([type=radio])"
   );
 
   for (const field of requiredFields) {
+
     if (!field.value.trim()) {
+
       showError("Preencha o campo para continuar.");
+
       field.focus();
+
       return false;
+
     }
+
   }
 
-  if (current === 3 &&
-      document.getElementById("otherOption").checked &&
-      !document.querySelector('[name="outro_valor"]').value.trim()) {
-    showError("Informe o valor desejado.");
-    document.querySelector('[name="outro_valor"]').focus();
-    return false;
-  }
 
-  if (current === 6) {
+  // CONTATO
+  if (currentScreen === "contato") {
+
     const consent = document.getElementById("consent");
+
     if (!consent.checked) {
-      showError("É necessário autorizar o contato pelo WhatsApp para continuar.");
+
+      showError(
+        "É necessário autorizar o contato pelo WhatsApp para continuar."
+      );
+
       consent.focus();
+
       return false;
+
     }
 
-    const phone = document.querySelector('[name="whatsapp"]').value.trim();
+    const phone = document.querySelector(
+      '[name="whatsapp"]'
+    ).value.trim();
+
     const digits = phone.replace(/\D/g, "");
+
     if (digits.length < 8 || digits.length > 15) {
+
       showError("Confira o número de WhatsApp informado.");
-      document.querySelector('[name="whatsapp"]').focus();
+
+      document.querySelector(
+        '[name="whatsapp"]'
+      ).focus();
+
       return false;
+
     }
+
   }
 
   clearError();
+
   return true;
+
 }
 
+
+// ============================================
+// NAVEGAÇÃO PARA FRENTE
+// ============================================
+
+function goNext() {
+
+  const destination = getNextScreen();
+
+  if (!destination) return;
+
+  history.push(currentScreen);
+
+  currentScreen = destination;
+
+  update();
+
+}
+
+
+// ============================================
+// NAVEGAÇÃO PARA TRÁS
+// ============================================
+
+function goBack() {
+
+  if (history.length === 0 || isSubmitting) return;
+
+  currentScreen = history.pop();
+
+  update();
+
+}
+
+
+// ============================================
+// RESPOSTAS DO FORMULÁRIO
+// ============================================
+
+function getAnswers() {
+
+  const data = Object.fromEntries(
+    new FormData(form).entries()
+  );
+
+  const selected = getSelectedInvestment();
+
+  let investment = null;
+  let customValue = null;
+
+  if (selected?.value === "outro") {
+
+    customValue = getCustomAmountNumber();
+
+    investment = formatCurrency(customValue);
+
+  } else if (selected) {
+
+    investment = formatCurrency(Number(selected.value));
+
+  }
+
+  return {
+
+    objetivo: data.objetivo || null,
+
+    prioridade: data.prioridade || null,
+
+    experiencia: data.experiencia || null,
+
+    renda: data.renda || null,
+
+    investimento: investment,
+
+    tipo_investimento: selected?.value === "outro"
+      ? "Personalizado"
+      : "Valor predefinido",
+
+    outro_valor: customValue,
+
+    tem_valor_disponivel:
+      selected?.value === "outro" && customValue >= 200
+        ? data.tem_valor_disponivel || null
+        : null,
+
+    duvida: data.duvida || null
+
+  };
+
+}
+
+
+// ============================================
+// ENVIO AO SUPABASE
+// ============================================
+
 async function submitLead() {
+
   if (!sellerSlug) {
-    throw new Error("Este link não identifica um vendedor. Solicite o link correto.");
+
+    throw new Error(
+      "Este link não identifica um vendedor. Solicite o link correto."
+    );
+
   }
 
   if (!hasSupabaseConfig()) {
-    throw new Error("A configuração do Supabase está incompleta. Avise o responsável pelo formulário.");
+
+    throw new Error(
+      "A configuração do Supabase está incompleta. Avise o responsável."
+    );
+
   }
 
-  const data = Object.fromEntries(new FormData(form).entries());
+  const data = Object.fromEntries(
+    new FormData(form).entries()
+  );
 
   const countryCode = (data.codigo_pais || "").trim();
+
   const phone = countryCode
     ? `${countryCode} ${data.whatsapp.trim()}`
     : data.whatsapp.trim();
 
-  const answers = {
-    objetivo: data.objetivo,
-    prioridade: data.prioridade,
-    renda: data.renda,
-    investimento: data.investimento,
-    outro_valor: data.outro_valor || null,
-    entrada: data.entrada,
-    duvida: data.duvida
-  };
+  const answers = getAnswers();
 
   const response = await fetch(
     `${SUPABASE_URL}/rest/v1/rpc/submit_public_lead`,
     {
+
       method: "POST",
+
       headers: {
         "Content-Type": "application/json",
         "apikey": SUPABASE_KEY,
         "Authorization": `Bearer ${SUPABASE_KEY}`
       },
+
       body: JSON.stringify({
+
         p_slug: sellerSlug,
+
         p_full_name: data.nome.trim(),
+
         p_phone: phone,
+
         p_answers: answers,
+
         p_consent: document.getElementById("consent").checked
+
       })
+
     }
   );
 
   const result = await response.json().catch(() => null);
 
   if (!response.ok) {
-    console.error("Erro retornado pelo Supabase:", result);
+
+    console.error("Erro do Supabase:", result);
+
     throw new Error(
       result?.message ||
       result?.details ||
       result?.hint ||
       `O Supabase recusou o cadastro (HTTP ${response.status}).`
     );
+
   }
 
-  // Mantém a validação do retorno que o painel/formulário já esperava.
   if (!result || result.success !== true) {
-    console.error("Resposta inesperada do Supabase:", result);
-    throw new Error("O Supabase recebeu a requisição, mas não confirmou o cadastro. Verifique o retorno da função submit_public_lead.");
+
+    console.error("Resposta inesperada:", result);
+
+    throw new Error(
+      "O Supabase recebeu a requisição, mas não confirmou o cadastro. Verifique a função submit_public_lead."
+    );
+
   }
 
   return result;
+
 }
 
+
+// ============================================
+// FINALIZAÇÃO
+// ============================================
+
 async function finish() {
+
   if (isSubmitting) return;
+
   isSubmitting = true;
+
   next.disabled = true;
   next.textContent = "ENVIANDO...";
+
   clearError();
 
   try {
-    const result = await submitLead();
-    console.log("Lead cadastrado:", result.lead_id || result);
 
-    steps.forEach(step => { step.style.display = "none"; });
+    const result = await submitLead();
+
+    console.log(
+      "Lead cadastrado:",
+      result.lead_id || result
+    );
+
+    screens.forEach(screen => {
+      screen.style.display = "none";
+    });
+
     navigation.style.display = "none";
+
     document.getElementById("success").style.display = "block";
 
     number.textContent = "CONCLUÍDO";
     percentage.textContent = "100%";
     bar.style.width = "100%";
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
   } catch (error) {
+
     console.error("Falha no cadastro:", error);
-    showError(error.message || "Erro inesperado ao enviar o cadastro.");
+
+    showError(
+      error.message || "Erro inesperado ao enviar o cadastro."
+    );
+
     next.disabled = false;
     next.textContent = "TENTAR NOVAMENTE →";
+
     isSubmitting = false;
+
   }
+
 }
 
+
+// ============================================
+// EVENTOS
+// ============================================
+
 next.addEventListener("click", async () => {
-  if (!validateCurrentStep()) return;
 
-  if (current < steps.length - 1) {
-    current++;
-    update();
-  } else {
+  if (!validateCurrentScreen()) return;
+
+  if (currentScreen === "contato") {
+
     await finish();
+
+  } else {
+
+    goNext();
+
   }
+
 });
 
-back.addEventListener("click", () => {
-  if (current > 0 && !isSubmitting) {
-    current--;
-    update();
+
+back.addEventListener("click", goBack);
+
+
+// Atualiza a confirmação enquanto o valor é digitado
+customAmount.addEventListener("input", () => {
+
+  const amount = getCustomAmountNumber();
+
+  if (amount >= 200) {
+    updateConfirmation();
   }
+
 });
 
-document.querySelectorAll('input[name="investimento"]').forEach(input => {
-  input.addEventListener("change", () => {
-    const isOther = document.getElementById("otherOption").checked;
-    document.getElementById("otherField").classList.toggle("show", isOther);
-    document.querySelector('[name="outro_valor"]').required = isOther;
-    if (!isOther) document.querySelector('[name="outro_valor"]').value = "";
+
+// Limpa a confirmação anterior se o usuário mudar o valor
+customAmount.addEventListener("change", () => {
+
+  document.querySelectorAll(
+    'input[name="tem_valor_disponivel"]'
+  ).forEach(input => {
+    input.checked = false;
   });
+
 });
 
-document.getElementById("foreignToggle").addEventListener("click", () => {
-  const foreign = document.getElementById("foreign");
-  const isOpen = foreign.classList.toggle("show");
-  document.getElementById("foreignToggle").setAttribute("aria-expanded", String(isOpen));
-});
+
+// Código de país
+document.getElementById("foreignToggle")
+  .addEventListener("click", () => {
+
+    const foreign = document.getElementById("foreign");
+
+    const isOpen = foreign.classList.toggle("show");
+
+    document.getElementById("foreignToggle")
+      .setAttribute("aria-expanded", String(isOpen));
+
+  });
+
+
+// ============================================
+// CONTADOR DE VISITAS
+// ============================================
+
+async function registerPageVisit() {
+
+  if (!sellerSlug || !hasSupabaseConfig()) return;
+
+  const storageKey = "bioconect_visit_" + sellerSlug;
+
+  try {
+
+    if (sessionStorage.getItem(storageKey)) return;
+
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/rpc/register_page_visit`,
+      {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`
+        },
+
+        body: JSON.stringify({
+          p_slug: sellerSlug
+        })
+
+      }
+    );
+
+    if (response.ok) {
+
+      sessionStorage.setItem(storageKey, "1");
+
+    } else {
+
+      console.warn(
+        "Erro ao registrar visita:",
+        await response.text()
+      );
+
+    }
+
+  } catch (error) {
+
+    console.warn("Falha no contador:", error);
+
+  }
+
+}
+
+
+// ============================================
+// INICIALIZAÇÃO
+// ============================================
 
 if (!sellerSlug) {
+
   next.disabled = true;
-  showError("Este link não identifica um vendedor. Solicite o link correto.");
+
+  showError(
+    "Este link não identifica um vendedor. Solicite o link correto."
+  );
+
 }
 
 update();
 registerPageVisit();
+
 </script>
+
 </body>
 </html>
